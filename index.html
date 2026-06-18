@@ -1727,10 +1727,22 @@
 
                     <!-- ── Bar 4: Jun 8–14 current (teal)  $202,946 — y=14 h=144 ── -->
                     <g class="ns-col-group"
-                       onmouseenter="showNsTooltip(event,333,'Jun 8–14 ✦','$202,946','↑ 6.3% vs. 3-wk avg')"
+                       onmouseenter="showNsTooltip(event,333,'Jun 8–14','$202,946','↑ 6.3% vs. 3-wk avg')"
                        onmouseleave="hideNsTooltip()">
                       <rect class="ns-col-bg" x="285" y="0" width="95" height="160" rx="4"/>
                       <rect x="313" y="14" width="40" height="144" rx="3" fill="#04B4A2"/>
+                    </g>
+
+                    <!-- ── 3-wk avg reference line: $190,998 → y=21 (default visible) ── -->
+                    <line class="bar-dashed" x1="0" y1="21" x2="380" y2="21" stroke="#8896AB" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+                    <!-- ── Last year reference lines: bar-width segments (hidden until toggled) ── -->
+                    <!-- bars sit at x+28, width=40 per column | ~$170K y=36 | ~$186K y=25 | ~$168K y=38 | ~$188K y=23 -->
+                    <g id="last-year-line" style="display:none;">
+                      <line x1="28"  y1="36" x2="68"  y2="36" stroke="#8896AB" stroke-width="1.5" stroke-dasharray="5 3"/>
+                      <line x1="123" y1="25" x2="163" y2="25" stroke="#8896AB" stroke-width="1.5" stroke-dasharray="5 3"/>
+                      <line x1="218" y1="38" x2="258" y2="38" stroke="#8896AB" stroke-width="1.5" stroke-dasharray="5 3"/>
+                      <line x1="313" y1="23" x2="353" y2="23" stroke="#8896AB" stroke-width="1.5" stroke-dasharray="5 3"/>
                     </g>
 
                   </svg>
@@ -3931,6 +3943,15 @@
 
     // Update subtitle label
     document.querySelector('.vs-last-year').textContent = isLastYear ? 'vs. last year' : 'vs. 3-wk avg';
+
+    // Update KPI card comparison labels
+    document.querySelectorAll('.metric-vs').forEach(function(el) {
+      el.textContent = isLastYear ? 'vs. last year' : 'vs. 3-wk avg';
+    });
+
+    // Update labor delta tag
+    var laborText = document.getElementById('delta-labor-text');
+    if (laborText) laborText.textContent = isLastYear ? '2.3% vs. last year' : '2.1% vs. 3-wk avg';
 
     // Toggle chart: individual dashed lines vs single straight line
     document.querySelectorAll('.bar-dashed').forEach(function(el) {
